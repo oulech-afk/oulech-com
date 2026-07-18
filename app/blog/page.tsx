@@ -1,6 +1,6 @@
 import Header from "@/components/layout/header/Header";
+import FeaturedPostCard from "@/components/home/FeaturedPostCard";
 import Image from "next/image";
-import Link from "next/link";
 import { getAllPosts } from "@/lib/blog";
 
 export default async function BlogPage() {
@@ -52,48 +52,9 @@ export default async function BlogPage() {
             </p>
           </div>
         ) : (
-          <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          <div>
             {posts.map((post) => (
-              <article key={post.slug} className="group">
-                <Link href={`/blog/${post.slug}`} className="block">
-                  <div className="flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl bg-[#f2f2f2]">
-                    <div className="flex h-24 w-24 items-center justify-center rounded-full border-[18px] border-[#e87517] text-3xl font-black text-[#a7a9ac] transition-transform duration-300 group-hover:scale-110">
-                      O
-                    </div>
-                  </div>
-
-                  <div className="pt-6">
-                    <p className="text-xs font-black uppercase tracking-[0.15em] text-[#e87517]">
-                      {post.category}
-                    </p>
-
-                    <h2 className="mt-3 text-2xl font-black leading-tight text-[#333333] transition-colors group-hover:text-[#e87517]">
-                      {post.title}
-                    </h2>
-
-                    <p className="mt-4 line-clamp-3 leading-7 text-[#686868]">
-                      {post.description}
-                    </p>
-
-                    <div className="mt-5 flex items-center gap-3 text-sm text-[#777777]">
-                      <time dateTime={post.date}>
-                        {new Intl.DateTimeFormat("fr-FR", {
-                          day: "numeric",
-                          month: "long",
-                          year: "numeric",
-                        }).format(new Date(post.date))}
-                      </time>
-
-                      <span aria-hidden="true">•</span>
-                      <span>{post.readingTime}</span>
-                    </div>
-
-                    <p className="mt-6 text-sm font-black uppercase tracking-[0.12em] text-[#333333]">
-                      Lire la suite <span className="text-[#e87517]">→</span>
-                    </p>
-                  </div>
-                </Link>
-              </article>
+              <FeaturedPostCard key={post.slug} {...post} />
             ))}
           </div>
         )}
