@@ -77,6 +77,29 @@ function MdxImage({
   );
 }
 
+function YouTubeEmbed({
+  id,
+  title = "Vidéo YouTube",
+}: {
+  id: string;
+  title?: string;
+}) {
+  return (
+    <figure className="my-8">
+      <div className="relative aspect-video w-full overflow-hidden rounded-lg">
+        <iframe
+          src={`https://www.youtube.com/embed/${id}`}
+          title={title}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+          className="absolute inset-0 h-full w-full border-0"
+        />
+      </div>
+    </figure>
+  );
+}
+
 export const mdxComponents: MDXComponents = {
   h1: ({ children }) => (
     <h2 className="mt-12 text-2xl font-black tracking-tight text-[#333333] first:mt-0 sm:mt-14 sm:text-[1.75rem]">
@@ -163,4 +186,5 @@ export const mdxComponents: MDXComponents = {
     </figcaption>
   ),
   img: MdxImage,
+  YouTubeEmbed,
 };
