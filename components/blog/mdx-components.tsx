@@ -2,7 +2,39 @@ import Image from "next/image";
 import Link from "next/link";
 import { resolvePublicAsset } from "@/lib/blog";
 import type { MDXComponents } from "mdx/types";
-import type { ComponentPropsWithoutRef } from "react";
+import {
+  Children,
+  isValidElement,
+  type ComponentPropsWithoutRef,
+  type ReactElement,
+  type ReactNode,
+} from "react";
+
+function isStandaloneImageParagraph(children: ReactNode) {
+  const meaningfulChildren = Children.toArray(children).filter(
+    (child) => !(typeof child === "string" && child.trim() === ""),
+  );
+
+  if (meaningfulChildren.length !== 1 || !isValidElement(meaningfulChildren[0])) {
+    return false;
+  }
+
+  const child = meaningfulChildren[0] as ReactElement;
+
+  return child.type === MdxImage || child.type === "img";
+}
+
+function MdxParagraph({ children }: ComponentPropsWithoutRef<"p">) {
+  if (isStandaloneImageParagraph(children)) {
+    return <>{children}</>;
+  }
+
+  return (
+    <p className="my-6 text-[1.0625rem] leading-[1.8] text-[#444444] sm:text-lg sm:leading-[1.85]">
+      {children}
+    </p>
+  );
+}
 
 function MdxLink({ href, children }: ComponentPropsWithoutRef<"a">) {
   const isExternal = href?.startsWith("http");
@@ -116,11 +148,7 @@ export const mdxComponents: MDXComponents = {
       {children}
     </h4>
   ),
-  p: ({ children }) => (
-    <p className="my-6 text-[1.0625rem] leading-[1.8] text-[#444444] sm:text-lg sm:leading-[1.85]">
-      {children}
-    </p>
-  ),
+  p: MdxParagraph,
   a: MdxLink,
   ul: ({ children }) => (
     <ul className="my-6 list-disc space-y-2 pl-6 marker:text-[#e87517]/70">
